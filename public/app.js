@@ -462,25 +462,25 @@ document.addEventListener('DOMContentLoaded', () => {
       const pctChange = (diff / previousVal) * 100;
       previousVal = currentVal;
 
-      let trendBadge = `<span class="px-3 py-1 rounded-lg text-xs bg-gray-500/20 text-gray-400 font-semibold border border-gray-500/30"><i class="fa-solid fa-minus text-xs"></i> Stabil</span>`;
+      let trendBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-gray-500/20 text-gray-400 font-semibold border border-gray-500/30 whitespace-nowrap"><i class="fa-solid fa-minus text-xs"></i> Stabil</span>`;
       let diffText = `Rp 0 (0.0%)`;
 
       if (diff > 0) {
-        trendBadge = `<span class="px-3 py-1 rounded-lg text-xs bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30 shadow-sm"><i class="fa-solid fa-arrow-trend-up text-xs"></i> Naik</span>`;
-        diffText = `<span class="text-rose-400 font-semibold">+Rp ${Math.abs(Math.round(diff)).toLocaleString('id-ID')} (+${pctChange.toFixed(1)}%)</span>`;
+        trendBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30 shadow-sm whitespace-nowrap"><i class="fa-solid fa-arrow-trend-up text-xs"></i> Naik</span>`;
+        diffText = `<span class="text-rose-400 font-semibold whitespace-nowrap">+Rp ${Math.abs(Math.round(diff)).toLocaleString('id-ID')} (+${pctChange.toFixed(1)}%)</span>`;
       } else if (diff < 0) {
-        trendBadge = `<span class="px-3 py-1 rounded-lg text-xs bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30 shadow-sm"><i class="fa-solid fa-arrow-trend-down text-xs"></i> Turun</span>`;
-        diffText = `<span class="text-emerald-400 font-semibold">-Rp ${Math.abs(Math.round(diff)).toLocaleString('id-ID')} (${pctChange.toFixed(1)}%)</span>`;
+        trendBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30 shadow-sm whitespace-nowrap"><i class="fa-solid fa-arrow-trend-down text-xs"></i> Turun</span>`;
+        diffText = `<span class="text-emerald-400 font-semibold whitespace-nowrap">-Rp ${Math.abs(Math.round(diff)).toLocaleString('id-ID')} (${pctChange.toFixed(1)}%)</span>`;
       }
 
       const tr = document.createElement('tr');
       tr.className = "hover:bg-white/5 transition-colors duration-150";
       tr.innerHTML = `
-        <td class="py-4 px-5 font-semibold text-white">${formatDate(row.date)} <span class="text-xs text-gray-500 font-normal ml-1">(H+${idx + 1})</span></td>
-        <td class="py-4 px-5 font-extrabold text-emerald-400 text-base">Rp ${currentVal.toLocaleString('id-ID')}</td>
-        <td class="py-4 px-5 text-xs font-mono text-gray-300">Rp ${row.lowerBound.toLocaleString('id-ID')} - Rp ${row.upperBound.toLocaleString('id-ID')}</td>
-        <td class="py-4 px-5 text-xs">${diffText}</td>
-        <td class="py-4 px-5">${trendBadge}</td>
+        <td class="py-3.5 sm:py-4 px-4 sm:px-5 font-semibold text-white whitespace-nowrap">${formatDate(row.date)} <span class="text-xs text-gray-500 font-normal ml-1">(H+${idx + 1})</span></td>
+        <td class="py-3.5 sm:py-4 px-4 sm:px-5 font-extrabold text-emerald-400 text-base whitespace-nowrap">Rp ${currentVal.toLocaleString('id-ID')}</td>
+        <td class="py-3.5 sm:py-4 px-4 sm:px-5 text-xs font-mono text-gray-300 whitespace-nowrap">Rp ${row.lowerBound.toLocaleString('id-ID')} - Rp ${row.upperBound.toLocaleString('id-ID')}</td>
+        <td class="py-3.5 sm:py-4 px-4 sm:px-5 text-xs whitespace-nowrap">${diffText}</td>
+        <td class="py-3.5 sm:py-4 px-4 sm:px-5 whitespace-nowrap align-middle">${trendBadge}</td>
       `;
       tableForecastBody.appendChild(tr);
     });
